@@ -1,0 +1,47 @@
+# Compila il plugin MinerHelmet su GitHub ad ogni push.
+# Il jar pronto si scarica da: scheda "Actions" -> ultima esecuzione -> "Artifacts".
+#
+# IMPORTANTE: serve libs/HytaleServer.jar dentro il repository.
+# Usa un repository PRIVATO: il jar del server è di Hypixel e non va pubblicato.
+
+name: Build MinerHelmet
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # permette di avviarlo a mano dalla scheda Actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Controlla che HytaleServer.jar ci sia
+        run: |
+          if [ ! -f libs/HytaleServer.jar ]; then
+            echo "::error::Manca libs/HytaleServer.jar. Copialo dalla tua installazione di Hytale e fai commit (in un repo privato)."
+            exit 1
+          fi
+
+      - name: Installa Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Installa Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Compila il jar
+        run: gradle jar --no-daemon
+
+      - name: Carica il jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinerHelmet-jar
+          path: build/libs/*.jar
