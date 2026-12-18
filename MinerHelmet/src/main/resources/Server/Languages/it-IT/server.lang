@@ -1,0 +1,7 @@
+# MinerHelmet - Italiano
+items.Armor_MinerHelmet_Leather_Head.name = Elmetto da minatore di cuoio
+items.Armor_MinerHelmet_Leather_Head.description = Una candela legata al cuoio. Illumina il cammino e rende la pietra un po' più tenera.
+items.Armor_MinerHelmet_Iron_Head.name = Elmetto da minatore di ferro
+items.Armor_MinerHelmet_Iron_Head.description = Una lanterna a olio su ferro robusto. Luce più forte, scavo più rapido.
+items.Armor_MinerHelmet_Cobalt_Head.name = Elmetto da minatore di cobalto
+items.Armor_MinerHelmet_Cobalt_Head.description = Un cristallo di tempesta incastonato nel cobalto. Luce fredda e ampia per i tunnel più profondi.

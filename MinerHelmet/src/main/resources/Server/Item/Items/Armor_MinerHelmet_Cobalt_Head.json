@@ -1,0 +1,49 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Armor_MinerHelmet_Cobalt_Head.name",
+    "Description": "server.items.Armor_MinerHelmet_Cobalt_Head.description"
+  },
+  "Parent": "Armor_Cobalt_Head",
+  "Quality": "Rare",
+  "ItemLevel": 35,
+  "Light": {
+    "Color": "#adf",
+    "Radius": 0
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      { "ItemId": "Armor_MinerHelmet_Iron_Head", "Quantity": 1 },
+      { "ItemId": "Ingredient_Bar_Cobalt", "Quantity": 6 },
+      { "ItemId": "Ingredient_Leather_Heavy", "Quantity": 2 },
+      { "ItemId": "Ingredient_Lightning_Essence", "Quantity": 3 }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": ["Armor_Head"],
+        "RequiredTierLevel": 2
+      }
+    ],
+    "KnowledgeRequired": false
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": ["EarAccessory", "Ear", "Haircut", "HeadAccessory"],
+    "DamageResistance": {
+      "Physical": [{ "Amount": 0.06, "CalculationType": "Multiplicative" }],
+      "Projectile": [{ "Amount": 0.06, "CalculationType": "Multiplicative" }]
+    },
+    "StatModifiers": {
+      "Health": [{ "Amount": 12, "CalculationType": "Additive" }]
+    }
+  },
+  "MaxDurability": 120,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": ["Armor"],
+    "Family": ["MinerHelmet"]
+  }
+}
