@@ -12,16 +12,45 @@ java {
     }
 }
 
+// Versione del server Hytale contro cui compilare.
+// "latest.release" = l'ultima pubblicata. Per fissarne una precisa:
+//   gradle jar -PhytaleVersion=2026.01.28-87d03be09
+val hytaleVersion: String = (findProperty("hytaleVersion") as String?) ?: "latest.release"
+
 repositories {
     mavenCentral()
+    // Repository ufficiale di Hytale
+    maven("https://maven.hytale.com/release") {
+        content { includeGroup("com.hypixel.hytale") }
+    }
+    // Mirror della community, usato se quello ufficiale non risponde
+    maven("https://repo.codemc.io/repository/hytale/") {
+        content { includeGroup("com.hypixel.hytale") }
+    }
 }
 
 dependencies {
-    // Copia qui HytaleServer.jar dalla tua installazione (vedi README.md).
-    // compileOnly: il server lo fornisce già a runtime, non va incluso nel jar.
-    compileOnly(files("libs/HytaleServer.jar"))
+    val localJar = file("libs/HytaleServer.jar")
+    if (localJar.exists()) {
+        // Se hai copiato il jar in libs/, si usa quello
+        compileOnly(files(localJar))
+    } else {
+        // Altrimenti si scarica dal repository Maven
+        compileOnly("com.hypixel.hytale:Server:$hytaleVersion")
+    }
 }
 
 tasks.jar {
     archiveFileName.set("MinerHelmet-${project.version}.jar")
+
+    // Blocca la compilazione se manca il manifest: senza, Hytale rifiuta il plugin
+    doFirst {
+        val manifest = file("src/main/resources/manifest.json")
+        if (!manifest.exists()) {
+            throw GradleException(
+                "Manca src/main/resources/manifest.json! " +
+                "Caricalo in quella cartella esatta del repository."
+            )
+        }
+    }
 }
