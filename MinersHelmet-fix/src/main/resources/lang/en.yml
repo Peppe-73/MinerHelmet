@@ -1,0 +1,28 @@
+# ==========================================
+#     Miner's Helmet - English Language
+# ==========================================
+
+# Item display
+item:
+  display-name: "&6⛏ Miner's Helmet"
+  lore:
+    - "&7A special helmet that lights up"
+    - "&7the way wherever you look."
+    - ""
+    - "&e⚡ Illuminates your surroundings"
+    - "&7while equipped."
+
+# Messages
+messages:
+  prefix: "&8[&6Miner's Helmet&8] &r"
+  helmet-given: "&aYou have received the Miner's Helmet!"
+  helmet-given-target: "&aYou gave the Miner's Helmet to &e%player%&a!"
+  no-permission: "&cYou don't have permission to do this."
+  config-reloaded: "&aConfiguration reloaded successfully!"
+  player-not-found: "&cPlayer &e%player% &cnot found."
+  usage-give: "&cUsage: /minershelmet give [player]"
+  usage-main: "&cUsage: /minershelmet <give|reload>"
+  usage-reload: "&cUsage: /minershelmet reload"
+  inventory-full: "&cYour inventory is full! The helmet was dropped at your feet."
+  helmet-equipped: "&aYour Miner's Helmet is now active!"
+  helmet-unequipped: "&7Your Miner's Helmet light has been turned off."

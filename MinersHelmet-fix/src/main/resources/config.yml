@@ -1,0 +1,45 @@
+# ==========================================
+#         Miner's Helmet Configuration
+# ==========================================
+# Compatible with Minecraft 1.21+
+
+# Language settings
+# Available: en (English), it (Italian)
+language: en
+
+# Light settings
+light:
+  # Light level emitted by the helmet (1-15)
+  level: 15
+  # How often (in ticks) the light position is updated.
+  # 1 = every tick (smoothest, slightly more CPU).
+  # Recommended: 1
+  update-interval: 1
+  # Maximum distance (in blocks) from the player where light is placed
+  max-distance: 5
+  # Whether to remove the light block when the player removes the helmet
+  remove-on-unequip: true
+  # Smoothing (hysteresis): the light stays where it is until the point you are
+  # looking at is more than (0.5 + this value) blocks away from the light's centre.
+  # 0.0 = follows every block change, higher = steadier but lags more.
+  # Recommended: 0.4 - 0.8  (used when standing still; while moving it is reduced
+  # automatically so the light follows you one block at a time)
+  smoothing-threshold: 0.6
+  # Fade-out: when the light moves, the old block dims over this many ticks
+  # instead of switching off at once. Makes movement look much smoother.
+  # 0 = off, recommended: 3 - 6
+  fade-ticks: 4
+
+# Item settings
+item:
+  # Display name of the Miner's Helmet item (overrides language file if set)
+  display-name: ""
+  # Lore lines shown on the item (overrides language file if set, leave empty to use language file)
+  lore: []
+  # Custom model data (0 = disabled)
+  custom-model-data: 0
+
+# Recipe settings
+recipe:
+  # Whether the crafting recipe is enabled
+  enabled: true
