@@ -1,0 +1,28 @@
+# ==========================================
+#     Miner's Helmet - Lingua Italiana
+# ==========================================
+
+# Visualizzazione oggetto
+item:
+  display-name: "&6⛏ Casco del Minatore"
+  lore:
+    - "&7Un casco speciale che illumina"
+    - "&7la strada dove guardi."
+    - ""
+    - "&e⚡ Illumina i dintorni"
+    - "&7mentre lo indossi."
+
+# Messaggi
+messages:
+  prefix: "&8[&6Casco del Minatore&8] &r"
+  helmet-given: "&aHai ricevuto il Casco del Minatore!"
+  helmet-given-target: "&aHai dato il Casco del Minatore a &e%player%&a!"
+  no-permission: "&cNon hai il permesso per farlo."
+  config-reloaded: "&aConfigurazione ricaricata con successo!"
+  player-not-found: "&cGiocatore &e%player% &cnon trovato."
+  usage-give: "&cUso: /minershelmet give [giocatore]"
+  usage-main: "&cUso: /minershelmet <give|reload>"
+  usage-reload: "&cUso: /minershelmet reload"
+  inventory-full: "&cInventario pieno! Il casco e' stato lasciato ai tuoi piedi."
+  helmet-equipped: "&aIl tuo Casco del Minatore e' ora attivo!"
+  helmet-unequipped: "&7La luce del tuo Casco del Minatore e' stata spenta."

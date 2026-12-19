@@ -1,0 +1,24 @@
+name: MinersHelmet
+version: 1.0.0
+main: eu.codexe.minershelmet.MinersHelmetPlugin
+api-version: 1.21
+description: Adds a craftable Miner's Helmet that illuminates where the player looks.
+authors: [Codexe]
+
+commands:
+  minershelmet:
+    description: Main command for Miner's Helmet plugin.
+    usage: /minershelmet <give|reload>
+    aliases: [mhelmet, mh]
+    permission: minershelmet.admin
+
+permissions:
+  minershelmet.admin:
+    description: Access to admin commands for Miner's Helmet.
+    default: op
+  minershelmet.wear:
+    description: Allows wearing the Miner's Helmet with light effect.
+    default: true
+  minershelmet.craft:
+    description: Allows crafting the Miner's Helmet.
+    default: true
