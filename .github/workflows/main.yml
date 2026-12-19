@@ -7,6 +7,11 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+env:
+  # Change this when you want to move to 1.2.x, 2.0.x, ...
+  # The last number goes up by itself on every build.
+  BASE_VERSION: '1.2'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,11 +32,14 @@ jobs:
           cache: maven
           cache-dependency-path: MinersHelmet-fix/pom.xml
 
+      - name: Calcola la versione
+        run: echo "VERSION=${BASE_VERSION}.${{ github.run_number }}" >> "$GITHUB_ENV"
+
       - name: Compila con Maven
-        run: mvn -B clean package
+        run: mvn -B clean package -Drevision=${VERSION}
 
       - name: Carica il plugin compilato
         uses: actions/upload-artifact@v4
         with:
-          name: MinersHelmet
+          name: MinersHelmet-${{ env.VERSION }}
           path: MinersHelmet-fix/target/*.jar
