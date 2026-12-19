@@ -1,0 +1,32 @@
+name: Build MinersHelmet
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compila con Maven
+        run: mvn -B clean package
+
+      - name: Carica il plugin compilato
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinersHelmet
+          path: target/*.jar
