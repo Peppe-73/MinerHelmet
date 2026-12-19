@@ -11,6 +11,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: MinersHelmet-fix
+
     steps:
       - name: Scarica il codice
         uses: actions/checkout@v4
@@ -21,6 +25,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: MinersHelmet-fix/pom.xml
 
       - name: Compila con Maven
         run: mvn -B clean package
@@ -29,4 +34,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MinersHelmet
-          path: target/*.jar
+          path: MinersHelmet-fix/target/*.jar
